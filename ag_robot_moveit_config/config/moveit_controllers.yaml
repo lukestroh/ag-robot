@@ -1,0 +1,31 @@
+controller_names:
+  - scaled_joint_trajectory_controller
+  - joint_trajectory_controller
+  - forward_position_controller
+
+scaled_joint_trajectory_controller:
+  action_ns: follow_joint_trajectory
+  type: FollowJointTrajectory
+  default: true
+  joints:
+    - $(var __linear_slider_tf_prefix)joint1
+    - $(var __ur_tf_prefix)shoulder_pan_joint
+    - $(var __ur_tf_prefix)shoulder_lift_joint
+    - $(var __ur_tf_prefix)elbow_joint
+    - $(var __ur_tf_prefix)wrist_1_joint
+    - $(var __ur_tf_prefix)wrist_2_joint
+    - $(var __ur_tf_prefix)wrist_3_joint
+
+
+joint_trajectory_controller:
+  action_ns: follow_joint_trajectory
+  type: FollowJointTrajectory
+  default: false
+  joints:
+    - $(var __linear_slider_tf_prefix)joint1
+    - $(var __ur_tf_prefix)shoulder_pan_joint
+    - $(var __ur_tf_prefix)shoulder_lift_joint
+    - $(var __ur_tf_prefix)elbow_joint
+    - $(var __ur_tf_prefix)wrist_1_joint
+    - $(var __ur_tf_prefix)wrist_2_joint
+    - $(var __ur_tf_prefix)wrist_3_joint

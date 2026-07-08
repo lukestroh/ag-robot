@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ag_robot_srdf_base">
+  <xacro:macro name="ag_robot_srdf_base" params="ag_robot_tf_prefix base_part eef_part num_collisions" >
+    <xacro:include filename="$(find ag_robot_description)/srdf/ag_robot_group.srdf.xacro"/>
+    <xacro:ag_robot_group 
+      ag_robot_prefix="${ag_robot_tf_prefix}"
+      base_part="${base_part}"
+      eef_part="${eef_part}"
+    />
+  
+
+  
+    <xacro:include filename="$(find ag_robot_description)/srdf/ag_robot_collisions.srdf.xacro" />
+    <xacro:ag_robot_collisions
+        num_collisions="${num_collisions}"
+        
+    />
+  </xacro:macro>
+
+
+
+</robot>

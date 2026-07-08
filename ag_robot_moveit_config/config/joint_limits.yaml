@@ -1,0 +1,90 @@
+# joint_limits.yaml allows the dynamics properties specified in the URDF to be overwritten or augmented as needed
+
+# For beginners, we downscale velocity and acceleration limits.
+# You can always specify higher scaling factors (<= 1.0) in your motion requests.  # Increase the values below to 1.0 to always move at maximum speed.
+default_velocity_scaling_factor: 1.0
+default_acceleration_scaling_factor: 1.0
+
+# Specific joint properties can be changed with the keys [max_position, min_position, max_velocity, max_acceleration]
+# Joint limits can be turned off with [has_velocity_limits, has_acceleration_limits]
+joint_limits:
+    $(var __linear_slider_tf_prefix)joint1:
+        max_position: 0.4
+        min_position: -0.4
+        has_velocity_limits: true
+        max_velocity: 0.08333333333333334 # 1000 rpm for the servo motor. See ClearPath datasheet for speed limits.
+        has_acceleration_limits: true
+        max_acceleration: 0.05 # TODO: Figure out loop speed, convert from rpm/s to m/s^2 
+        # ros2 topic hz joint_states
+        has_jerk_limits: true
+        max_jerk: 10.0
+    $(var __ur_tf_prefix)shoulder_pan_joint:
+        # acceleration limits are not publicly available
+        has_acceleration_limits: false
+        has_effort_limits: true
+        has_position_limits: true
+        has_velocity_limits: true
+        max_effort: 2.617993878
+        max_position: 6.28318530718 
+        max_velocity: 3.14159265359
+        min_position: -6.28318530718 
+    $(var __ur_tf_prefix)shoulder_lift_joint:
+        # acceleration limits are not publicly available
+        has_acceleration_limits: false
+        has_effort_limits: true
+        has_position_limits: true
+        has_velocity_limits: true
+        max_effort: 2.617993878
+        max_position: 6.28318530718 
+        max_velocity: 3.14159265359
+        min_position: -6.28318530718 
+    $(var __ur_tf_prefix)elbow_joint:
+        # acceleration limits are not publicly available
+        has_acceleration_limits: false
+        has_effort_limits: true
+        has_position_limits: true
+        has_velocity_limits: true
+        max_effort: 2.617993878
+        # we artificially limit this joint to half its actual joint position limit
+        # to avoid (MoveIt/OMPL) planning problems, as due to the physical
+        # construction of the robot, it's impossible to rotate the 'elbow_joint'
+        # over more than approx +- 1 3.14159265359 (the shoulder lift joint gets in the way).
+        #
+        # This leads to planning problems as the search space will be divided into
+        # two sections, with no connections from one to the other.
+        #
+        # Refer to https://github.com/ros-industrial/universal_robot/issues/265 for
+        # more information.
+        max_position: 3.14159265359
+        max_velocity: 3.14159265359
+        min_position: -3.14159265359
+    $(var __ur_tf_prefix)wrist_1_joint:
+        # acceleration limits are not publicly available
+        has_acceleration_limits: false
+        has_effort_limits: true
+        has_position_limits: true
+        has_velocity_limits: true
+        max_effort: 0.4886921906
+        max_position: 6.28318530718 
+        max_velocity: 3.14159265359
+        min_position: -6.28318530718 
+    $(var __ur_tf_prefix)wrist_2_joint:
+        # acceleration limits are not publicly available
+        has_acceleration_limits: false
+        has_effort_limits: true
+        has_position_limits: true
+        has_velocity_limits: true
+        max_effort: 0.4886921906
+        max_position: 6.28318530718 
+        max_velocity: 3.14159265359
+        min_position: -6.28318530718 
+    $(var __ur_tf_prefix)wrist_3_joint:
+        # acceleration limits are not publicly available
+        has_acceleration_limits: false
+        has_effort_limits: true
+        has_position_limits: true
+        has_velocity_limits: true
+        max_effort: 0.4886921906
+        max_position: 6.28318530718 
+        max_velocity: 3.14159265359
+        min_position: -6.28318530718 

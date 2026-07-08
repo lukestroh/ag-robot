@@ -1,0 +1,6 @@
+repositories:
+    linear-slider:
+        type: git
+        url: https://github.com/lukestroh/linear-slider.git
+        version: main
+    

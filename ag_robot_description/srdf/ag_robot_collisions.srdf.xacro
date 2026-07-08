@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ag_robot">
+  <!-- Disable robot collisions with num_collisions. Link adjacency can be set from launch file -->
+  <xacro:macro name="ag_robot_collisions" params="num_collisions" >
+    <!-- <xacro:macro name='arg_assignment_loop' params='num_collisions'>
+      <xacro:if value="${num_collisions}">
+        <xacro:arg name="collision${num_collisions - 1}a" default="" />
+        <xacro:arg name="collision${num_collisions - 1}b" default="" />
+        <xacro:arg_assignment_loop num_collisions="${num_collisions - 1}" />
+      </xacro:if>
+    </xacro:macro>
+    <xacro:arg_assignment_loop num_collisions="${num_collisions}" /> -->
+
+    <xacro:arg name="collisions" default="[]" />
+    <xacro:property name="collisions" default="$(arg collisions)" />
+    <!-- <xacro:property name="collisions_list" value="$(eval collisions)" /> -->
+    <xacro:property
+      name="collisions_list"
+      value='${collisions.replace("]","").replace("[","").replace(",", "").replace("\"","")}'
+    />
+
+    <xacro:macro name="main_loop" params="num_collisions">
+      <xacro:if value="${num_collisions}">
+        <disable_collisions
+          link1="${collisions_list.split(' ')[num_collisions].replace('\'', '')}"
+          link2="${collisions_list.split(' ')[num_collisions - 1].replace('\'', '')}" 
+          reason="Adjacent" 
+        />
+
+        <!-- call macro recursively -->
+        <xacro:main_loop num_collisions="${num_collisions - 1}"/>
+      </xacro:if>
+    </xacro:macro>
+    <xacro:main_loop num_collisions="${num_collisions}" />
+
+  </xacro:macro>
+
+  
+
+
+</robot>

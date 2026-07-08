@@ -1,0 +1,5 @@
+robot_stack:
+  - amiga
+  - linear_slider
+  - ur5e
+  - mock_pruner

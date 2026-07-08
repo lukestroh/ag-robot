@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ag_robot">
+  <xacro:macro name="ag_robot_group" params="ag_robot_prefix base_part eef_part" >
+    <group name="${ag_robot_tf_prefix}__manipulator">
+      <chain base_link="${base_part}__base" tip_link="${eef_part}__tool0" />
+      <end_effector
+          name="${eef_part}__eef"
+          group="${ag_robot_prefix}__manipulator"
+          parent_link="${eef_part}__tool0"
+      />
+    </group>
+  </xacro:macro>
+</robot>
